@@ -1,6 +1,6 @@
 import { Router } from 'express'
 
-import { getHello } from '@/controllers/app.controller'
+import { getHello } from '../controllers/app.controller'
 
 const appRouter = Router()
 
