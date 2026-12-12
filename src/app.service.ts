@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 
-@Injectable()
+@Injectable() // dependency
 export class AppService {
   getHello(): string {
     return 'Hello World!'
