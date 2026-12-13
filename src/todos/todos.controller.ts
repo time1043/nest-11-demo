@@ -1,5 +1,16 @@
-import { Controller, Delete, Get, Patch, Post, Req, Res } from '@nestjs/common'
-import type { Request, Response } from 'express'
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Patch,
+  Post,
+  Res,
+} from '@nestjs/common'
+import type { Response } from 'express'
 import type { CreateTodoDto, UpdateTodoDto } from './todo.type'
 import { TodosService } from './todos.service'
 
@@ -8,11 +19,10 @@ export class TodosController {
   constructor(private readonly todosService: TodosService) {}
 
   @Post()
-  create(@Req() req: Request, @Res() res: Response) {
-    const createTodoDto = req.body as CreateTodoDto
-
+  @HttpCode(HttpStatus.CREATED)
+  create(@Body() createTodoDto: CreateTodoDto) {
     const todo = this.todosService.create(createTodoDto)
-    return res.status(201).json(todo)
+    return todo
   }
 
   @Get()
@@ -21,37 +31,40 @@ export class TodosController {
   }
 
   @Get(':id')
-  findOne(@Req() req: Request, @Res() res: Response) {
-    const { id } = req.params
-
+  findOne(@Param('id') id: number, @Res() res: Response) {
     const todo = this.todosService.findOne(Number(id))
     if (!todo) {
-      return res.status(404).json({ message: `Todo with ID #${id} not found` })
+      return res
+        .status(HttpStatus.NOT_FOUND)
+        .json({ message: `Todo with ID #${id} not found` })
     }
 
     return todo
   }
 
   @Patch(':id')
-  update(@Req() req: Request, @Res() res: Response) {
-    const { id } = req.params
-    const updateTodoDto = req.body as UpdateTodoDto
-
+  update(
+    @Param('id') id: number,
+    @Body() updateTodoDto: UpdateTodoDto,
+    @Res() res: Response,
+  ) {
     const todo = this.todosService.update(Number(id), updateTodoDto)
     if (!todo) {
-      return res.status(404).json({ message: `Todo with ID #${id} not found` })
+      return res
+        .status(HttpStatus.NOT_FOUND)
+        .json({ message: `Todo with ID #${id} not found` })
     }
 
     return todo
   }
 
   @Delete(':id')
-  deleteTodo(@Req() req: Request, @Res() res: Response) {
-    const { id } = req.params
-
+  deleteTodo(@Param('id') id: number, @Res() res: Response) {
     const todo = this.todosService.remove(Number(id))
     if (!todo) {
-      return res.status(404).json({ message: `Todo with ID #${id} not found` })
+      return res
+        .status(HttpStatus.NOT_FOUND)
+        .json({ message: `Todo with ID #${id} not found` })
     }
 
     return todo
