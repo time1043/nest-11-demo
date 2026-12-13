@@ -34,9 +34,8 @@ export class TodosController {
   findOne(@Param('id') id: number, @Res({ passthrough: true }) res: Response) {
     const todo = this.todosService.findOne(Number(id))
     if (!todo) {
-      return res
-        .status(HttpStatus.NOT_FOUND)
-        .json({ message: `Todo with ID #${id} not found` })
+      res.status(HttpStatus.NOT_FOUND)
+      return { message: `Todo with ID #${id} not found` }
     }
 
     return todo
@@ -50,9 +49,8 @@ export class TodosController {
   ) {
     const todo = this.todosService.update(Number(id), updateTodoDto)
     if (!todo) {
-      return res
-        .status(HttpStatus.NOT_FOUND)
-        .json({ message: `Todo with ID #${id} not found` })
+      res.status(HttpStatus.NOT_FOUND)
+      return { message: `Todo with ID #${id} not found` }
     }
 
     return todo
@@ -65,9 +63,8 @@ export class TodosController {
   ) {
     const todo = this.todosService.remove(Number(id))
     if (!todo) {
-      return res
-        .status(HttpStatus.NOT_FOUND)
-        .json({ message: `Todo with ID #${id} not found` })
+      res.status(HttpStatus.NOT_FOUND)
+      return { message: `Todo with ID #${id} not found` }
     }
 
     return todo
