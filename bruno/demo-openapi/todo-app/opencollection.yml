@@ -1,0 +1,35 @@
+opencollection: 1.0.0
+
+info:
+  name: todo-app
+  version: "1"
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+docs:
+  content: The todos API description
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    openapi:
+      - sourceUrl: http://localhost:3000/swagger/json
+        groupBy: tags
+        authPlacement: request
+        requestNameSource: summary
+        lastSyncDate: 2026-12-13T14:19:11.786Z
+        specHash: 7331e0b1e7c41b6b2dd504b3ba832e71
+        autoCheck: true
+        autoCheckInterval: 5

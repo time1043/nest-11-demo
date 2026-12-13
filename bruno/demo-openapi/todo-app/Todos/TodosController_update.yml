@@ -1,0 +1,63 @@
+info:
+  name: TodosController_update
+  type: http
+  seq: 4
+  tags:
+    - Todos
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/todos/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "title": "",
+        "content": "",
+        "isCompleted": false
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    request:
+      url: "{{baseUrl}}/todos/:id"
+      method: PATCH
+      params:
+        - name: id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: |-
+          {
+            "title": "",
+            "content": "",
+            "isCompleted": false
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "title": "",
+            "content": "",
+            "isCompleted": false
+          }
