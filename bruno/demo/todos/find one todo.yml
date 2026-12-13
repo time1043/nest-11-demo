@@ -18,3 +18,72 @@ settings:
   followRedirects: true
   maxRedirects: 5
   forwardAuthorizationHeader: false
+
+examples:
+  - name: "200"
+    request:
+      url: "{{BASE_URL}}/todos/:id"
+      method: GET
+      params:
+        - name: id
+          value: "1"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: x-powered-by
+          value: Express
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "25"
+        - name: etag
+          value: W/"19-t0Vosunza0X4AmL7lB7HTYXI3gc"
+        - name: date
+          value: Sun, 13 Dec 2026 07:56:03 GMT
+        - name: connection
+          value: keep-alive
+        - name: keep-alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+            "id": 1,
+            "title": "Todo 1"
+          }
+  - name: "404"
+    request:
+      url: "{{BASE_URL}}/todos/:id"
+      method: GET
+      params:
+        - name: id
+          value: "100"
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: x-powered-by
+          value: Express
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "78"
+        - name: etag
+          value: W/"4e-NLldpMeR827o5aLmlQc0JrexqPQ"
+        - name: date
+          value: Sun, 13 Dec 2026 07:56:24 GMT
+        - name: connection
+          value: keep-alive
+        - name: keep-alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Todo with ID #100 not found",
+            "error": "Not Found",
+            "statusCode": 404
+          }

@@ -14,3 +14,44 @@ settings:
   followRedirects: true
   maxRedirects: 5
   forwardAuthorizationHeader: false
+
+examples:
+  - name: "200"
+    request:
+      url: "{{BASE_URL}}/todos"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: x-powered-by
+          value: Express
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "79"
+        - name: etag
+          value: W/"4f-pTPmeCu/C2l1n31wzdexwhhcaNo"
+        - name: date
+          value: Sun, 13 Dec 2026 07:55:54 GMT
+        - name: connection
+          value: keep-alive
+        - name: keep-alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "id": 1,
+              "title": "Todo 1"
+            },
+            {
+              "id": 2,
+              "title": "Todo 2"
+            },
+            {
+              "id": 3,
+              "title": "Todo 3"
+            }
+          ]
