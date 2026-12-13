@@ -6,6 +6,7 @@ import {
   HttpCode,
   HttpStatus,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
   Res,
@@ -32,7 +33,10 @@ export class TodosController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: number, @Res({ passthrough: true }) res: Response) {
+  findOne(
+    @Param('id', ParseIntPipe) id: number,
+    @Res({ passthrough: true }) res: Response,
+  ) {
     const todo = this.todosService.findOne(id)
     if (!todo) {
       res.status(HttpStatus.NOT_FOUND)
@@ -44,7 +48,7 @@ export class TodosController {
 
   @Patch(':id')
   update(
-    @Param('id') id: number,
+    @Param('id', ParseIntPipe) id: number,
     @Body() updateTodoDto: UpdateTodoDto,
     @Res({ passthrough: true }) res: Response,
   ) {
@@ -59,7 +63,7 @@ export class TodosController {
 
   @Delete(':id')
   deleteTodo(
-    @Param('id') id: number,
+    @Param('id', ParseIntPipe) id: number,
     @Res({ passthrough: true }) res: Response,
   ) {
     const todo = this.todosService.remove(id)
