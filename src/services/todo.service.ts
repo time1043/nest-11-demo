@@ -19,25 +19,23 @@ export function findAll() {
 
 export function findOne(id: number) {
   const todo = todos.find((item) => item.id === id)
-  if (!todo) {
-    throw new Error(`Todo with ID #${id} not found`)
-  }
+  if (!todo) return undefined
 
   return todo
 }
 
 export function update(id: number, updateTodoDto: UpdateTodoDto) {
   const todo = findOne(id)
+  if (!todo) return undefined
 
   Object.assign(todo, updateTodoDto)
   return todo
 }
 
 export function remove(id: number) {
-  findOne(id)
-
   const index = todos.findIndex((item) => item.id === id)
-  const [removedTodo] = todos.splice(index, 1)
+  if (index === -1) return undefined
 
+  const [removedTodo] = todos.splice(index, 1)
   return removedTodo
 }

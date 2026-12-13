@@ -18,7 +18,12 @@ export function findAll(_req: Request, res: Response) {
 export function findOne(req: Request, res: Response) {
   const { id } = req.params
 
-  return res.json(todosService.findOne(Number(id)))
+  const todo = todosService.findOne(Number(id))
+  if (!todo) {
+    return res.status(404).json({ message: `Todo with ID #${id} not found` })
+  }
+
+  return res.json(todo)
 }
 
 export function update(req: Request, res: Response) {
@@ -26,11 +31,20 @@ export function update(req: Request, res: Response) {
   const updateTodoDto = req.body as UpdateTodoDto
 
   const todo = todosService.update(Number(id), updateTodoDto)
+  if (!todo) {
+    return res.status(404).json({ message: `Todo with ID #${id} not found` })
+  }
+
   return res.json(todo)
 }
 
 export function remove(req: Request, res: Response) {
   const { id } = req.params
 
-  return res.json(todosService.remove(Number(id)))
+  const todo = todosService.remove(Number(id))
+  if (!todo) {
+    return res.status(404).json({ message: `Todo with ID #${id} not found` })
+  }
+
+  return res.json(todo)
 }
