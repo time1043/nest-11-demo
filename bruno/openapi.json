@@ -39,7 +39,7 @@
             "name": "id",
             "required": true,
             "in": "path",
-            "schema": { "type": "string" }
+            "schema": { "type": "number" }
           }
         ],
         "responses": { "200": { "description": "" } },
@@ -52,7 +52,7 @@
             "name": "id",
             "required": true,
             "in": "path",
-            "schema": { "type": "string" }
+            "schema": { "type": "number" }
           }
         ],
         "requestBody": {
@@ -73,7 +73,7 @@
             "name": "id",
             "required": true,
             "in": "path",
-            "schema": { "type": "string" }
+            "schema": { "type": "number" }
           }
         ],
         "responses": { "200": { "description": "" } },
