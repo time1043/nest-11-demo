@@ -4,13 +4,18 @@ import type { CreateTodoDto, Todo, UpdateTodoDto } from './todo.type'
 @Injectable()
 export class TodosService {
   private todos: Todo[] = [
-    { id: 1, title: 'Todo 1' },
-    { id: 2, title: 'Todo 2' },
-    { id: 3, title: 'Todo 3' },
+    { id: 1, title: 'Todo 1', content: 'Content 1', isCompleted: false },
+    { id: 2, title: 'Todo 2', content: 'Content 2', isCompleted: true },
+    { id: 3, title: 'Todo 3', content: 'Content 3', isCompleted: false },
   ]
 
   create(createTodoDto: CreateTodoDto) {
-    const newTodo: Todo = { id: Date.now(), ...createTodoDto }
+    const newTodo: Todo = {
+      id: Date.now(),
+      ...createTodoDto,
+      isCompleted: false,
+    }
+
     this.todos.push(newTodo)
 
     return newTodo
