@@ -1,0 +1,6 @@
+info:
+  name: App
+  type: folder
+
+request:
+  auth: inherit

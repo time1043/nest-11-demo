@@ -1,0 +1,53 @@
+info:
+  name: TodosController_create
+  type: http
+  seq: 1
+  tags:
+    - Todos
+
+http:
+  method: POST
+  url: "{{baseUrl}}/todos"
+  body:
+    type: json
+    data: |-
+      {
+        "title": "",
+        "content": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 201 Response
+    request:
+      url: "{{baseUrl}}/todos"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "title": "",
+            "content": ""
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "title": "",
+            "content": "",
+            "isCompleted": false
+          }
