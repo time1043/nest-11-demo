@@ -1,0 +1,7 @@
+/* eslint-disable */
+export default async () => {
+    const t = {
+        ["./todos/entities/todo.entity"]: await import("./todos/entities/todo.entity")
+    };
+    return { "@nestjs/swagger": { "models": [[import("./todos/dto/create-todo.dto"), { "CreateTodoDto": { title: { required: true, type: () => String, minLength: 2 }, content: { required: true, type: () => String, maxLength: 100 } } }], [import("./todos/dto/update-todo.dto"), { "UpdateTodoDto": { isCompleted: { required: false, type: () => Boolean } } }], [import("./todos/entities/todo.entity"), { "Todo": { id: { required: true, type: () => Number }, title: { required: true, type: () => String }, content: { required: true, type: () => String }, isCompleted: { required: true, type: () => Boolean } } }]], "controllers": [[import("./app.controller"), { "AppController": { "getHello": { type: String } } }], [import("./todos/todos.controller"), { "TodosController": { "create": { type: t["./todos/entities/todo.entity"].Todo }, "findAll": { type: [t["./todos/entities/todo.entity"].Todo] }, "findOne": { type: t["./todos/entities/todo.entity"].Todo }, "update": { type: t["./todos/entities/todo.entity"].Todo }, "remove": { type: t["./todos/entities/todo.entity"].Todo } } }]] } };
+};

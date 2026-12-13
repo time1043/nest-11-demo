@@ -2,12 +2,14 @@ import { ValidationPipe } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 import { AppModule } from './app.module'
+import metadata from './metadata'
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule)
 
   // Swagger docs
   // https://docs.nestjs.com/openapi/introduction
+  await SwaggerModule.loadPluginMetadata(metadata)
   const config = new DocumentBuilder()
     .setTitle('todo-app')
     .setDescription('The todos API description')
