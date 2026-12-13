@@ -31,7 +31,7 @@ export class TodosController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: number, @Res() res: Response) {
+  findOne(@Param('id') id: number, @Res({ passthrough: true }) res: Response) {
     const todo = this.todosService.findOne(Number(id))
     if (!todo) {
       return res
@@ -46,7 +46,7 @@ export class TodosController {
   update(
     @Param('id') id: number,
     @Body() updateTodoDto: UpdateTodoDto,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const todo = this.todosService.update(Number(id), updateTodoDto)
     if (!todo) {
@@ -59,7 +59,10 @@ export class TodosController {
   }
 
   @Delete(':id')
-  deleteTodo(@Param('id') id: number, @Res() res: Response) {
+  deleteTodo(
+    @Param('id') id: number,
+    @Res({ passthrough: true }) res: Response,
+  ) {
     const todo = this.todosService.remove(Number(id))
     if (!todo) {
       return res
