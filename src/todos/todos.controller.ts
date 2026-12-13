@@ -11,7 +11,8 @@ import {
   Res,
 } from '@nestjs/common'
 import type { Response } from 'express'
-import type { CreateTodoDto, UpdateTodoDto } from './todo.type'
+import { CreateTodoDto } from './dto/create-todo.dto'
+import { UpdateTodoDto } from './dto/update-todo.dto'
 import { TodosService } from './todos.service'
 
 @Controller('todos')

@@ -1,5 +1,7 @@
 import { Injectable } from '@nestjs/common'
-import type { CreateTodoDto, Todo, UpdateTodoDto } from './todo.type'
+import { CreateTodoDto } from './dto/create-todo.dto'
+import { UpdateTodoDto } from './dto/update-todo.dto'
+import { Todo } from './entities/todo.entity'
 
 @Injectable()
 export class TodosService {
