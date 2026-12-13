@@ -5,7 +5,14 @@
       "get": {
         "operationId": "AppController_getHello",
         "parameters": [],
-        "responses": { "200": { "description": "" } },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "type": "string" } }
+            }
+          }
+        },
         "tags": ["App"]
       }
     },
@@ -21,13 +28,34 @@
             }
           }
         },
-        "responses": { "201": { "description": "" } },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Todo" }
+              }
+            }
+          }
+        },
         "tags": ["Todos"]
       },
       "get": {
         "operationId": "TodosController_findAll",
         "parameters": [],
-        "responses": { "200": { "description": "" } },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Todo" }
+                }
+              }
+            }
+          }
+        },
         "tags": ["Todos"]
       }
     },
@@ -42,7 +70,16 @@
             "schema": { "type": "number" }
           }
         ],
-        "responses": { "200": { "description": "" } },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Todo" }
+              }
+            }
+          }
+        },
         "tags": ["Todos"]
       },
       "patch": {
@@ -63,7 +100,16 @@
             }
           }
         },
-        "responses": { "200": { "description": "" } },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Todo" }
+              }
+            }
+          }
+        },
         "tags": ["Todos"]
       },
       "delete": {
@@ -76,7 +122,16 @@
             "schema": { "type": "number" }
           }
         ],
-        "responses": { "200": { "description": "" } },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Todo" }
+              }
+            }
+          }
+        },
         "tags": ["Todos"]
       }
     }
@@ -97,8 +152,28 @@
       "bearer": { "scheme": "bearer", "bearerFormat": "JWT", "type": "http" }
     },
     "schemas": {
-      "CreateTodoDto": { "type": "object", "properties": {} },
-      "UpdateTodoDto": { "type": "object", "properties": {} }
+      "CreateTodoDto": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string", "minLength": 2 },
+          "content": { "type": "string", "maxLength": 100 }
+        },
+        "required": ["title", "content"]
+      },
+      "Todo": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number" },
+          "title": { "type": "string" },
+          "content": { "type": "string" },
+          "isCompleted": { "type": "boolean" }
+        },
+        "required": ["id", "title", "content", "isCompleted"]
+      },
+      "UpdateTodoDto": {
+        "type": "object",
+        "properties": { "isCompleted": { "type": "boolean" } }
+      }
     }
   }
 }
